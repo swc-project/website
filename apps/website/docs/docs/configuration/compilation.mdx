@@ -625,15 +625,27 @@ Enabling this option will make swc preserve original class names.
 
 > Requires `v1.2.62+`
 
-Syntax is identical as it of `tsconfig.json`: [learn more](https://www.typescriptlang.org/docs/handbook/module-resolution.html#path-mapping).
+Map import specifiers to paths relative to [`jsc.baseUrl`](#jscbaseurl). The mapping uses the same wildcard syntax as [TypeScript's `paths` option](https://www.typescriptlang.org/tsconfig/#paths).
 
-Requires `jsc.baseUrl`. See below.
+For example, with this `.swcrc` in the project root, an import of `@lib/math` in `src/main.ts` resolves to `src/lib/math.ts`:
+
+```json title=".swcrc"
+{
+  "jsc": {
+    "parser": { "syntax": "typescript" },
+    "baseUrl": ".",
+    "paths": {
+      "@lib/*": ["src/lib/*"]
+    }
+  }
+}
+```
 
 ## jsc.baseUrl
 
-The path must be specified as an absolute path.
+The base directory for resolving the paths in `jsc.paths`.
 
-[Learn more](https://www.typescriptlang.org/docs/handbook/module-resolution.html#base-url).
+In a `.swcrc` file, a relative value is resolved against the directory containing that file. If you pass `jsc.baseUrl` in a JavaScript API options object instead, use an absolute path.
 
 ## jsc.minify
 
