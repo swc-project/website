@@ -234,6 +234,26 @@ These properties are mostly not implemented yet, but it exists to support passin
 - `wrapIife`, Currently noop and aliases as `wrap_iife` for compatibility with `terser`.
 - `wrapFuncArgs`, Currently noop and aliases as `wrap_func_args` for compatibility with `terser`.
 
+### `jsc.minify.extractComments`
+
+Type: `boolean | "some" | "all" | { regex: string }`, defaults to `false`.
+
+Collects matching comments from the input and returns them as the `extractedComments` array in the result of `minify()` and `minifySync()` from `@swc/core`, for example so they can be written to a separate license file:
+
+- `false` extracts no comments.
+- `true` or `"some"` extracts legal comments: those containing `@lic`, `@preserve`, `@copyright` or `@cc_on`, and block comments starting with `!`.
+- `"all"` extracts every comment.
+- `{ regex: "..." }` extracts comments matching the given regular expression.
+
+Extraction is independent of `jsc.minify.format.comments`: extracted comments can still appear in the output unless `format.comments` is set to `false`.
+
+```js
+const { code, extractedComments } = swc.minifySync(source, {
+    extractComments: true,
+    format: { comments: false },
+});
+```
+
 ## Annotations
 
 SWC Minifier reads annotation comments that tell it things it can't work out on its own, in the same format as Terser, Rollup and esbuild.
