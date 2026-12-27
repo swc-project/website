@@ -625,7 +625,7 @@ Enabling this option will make swc preserve original class names.
 
 > Requires `v1.2.62+`
 
-Map import specifiers to paths relative to [`jsc.baseUrl`](#jscbaseurl). The mapping uses the same wildcard syntax as [TypeScript's `paths` option](https://www.typescriptlang.org/tsconfig/#paths).
+Map import specifiers to paths relative to [`jsc.baseUrl`](#jscbaseurl), which SWC requires when using `jsc.paths`. Use an exact specifier or a prefix followed by `*`, as in `@lib/*`. SWC does not match a suffix after the wildcard in a mapping key.
 
 For example, with this `.swcrc` in the project root, an import of `@lib/math` in `src/main.ts` resolves to `src/lib/math.ts`:
 
@@ -643,9 +643,9 @@ For example, with this `.swcrc` in the project root, an import of `@lib/math` in
 
 ## jsc.baseUrl
 
-The base directory for resolving the paths in `jsc.paths`.
+The base directory for resolving non-relative imports and the targets in `jsc.paths`. For example, with `baseUrl` set to `./src` in the project’s `.swcrc`, a file can import `lib/math` from `src/lib/math.ts` without a `paths` mapping.
 
-In a `.swcrc` file, a relative value is resolved against the directory containing that file. If you pass `jsc.baseUrl` in a JavaScript API options object instead, use an absolute path.
+When the input has a filename, SWC resolves a relative `baseUrl` in `.swcrc` against the directory containing that configuration file. If you transform source text without a `filename`, use an absolute `baseUrl`, even when loading an explicit configuration file. Also use an absolute path when setting `jsc.baseUrl` directly in JavaScript API options.
 
 ## jsc.minify
 
