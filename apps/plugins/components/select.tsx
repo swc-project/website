@@ -36,7 +36,8 @@ type SelectProperties = Omit<
     readonly onChange?: (value: string) => void;
     readonly onCreate?: (value: string) => void;
     readonly loading?: boolean;
-    readonly exactSearch?: boolean;
+    readonly filter?: ComponentProps<typeof Command>["filter"];
+    readonly footer?: ReactNode;
     readonly className?: string;
 };
 
@@ -73,7 +74,8 @@ export const Select: FC<SelectProperties> = ({
     trigger,
     loading,
     onCreate,
-    exactSearch,
+    filter,
+    footer,
     className,
     ...properties
 }) => {
@@ -145,7 +147,7 @@ export const Select: FC<SelectProperties> = ({
                     width: measurements?.width,
                 }}
             >
-                <Command>
+                <Command filter={filter}>
                     <CommandInput placeholder={`Search for a ${type}...`} />
                     <CommandList className="max-h-[200px]">
                         {onCreate ? (
@@ -190,6 +192,7 @@ export const Select: FC<SelectProperties> = ({
                         </CommandGroup>
                     </CommandList>
                 </Command>
+                {footer}
             </PopoverContent>
         </Popover>
     );
