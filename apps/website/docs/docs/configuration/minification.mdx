@@ -321,17 +321,17 @@ Returns `{ code: string, map: string }`.
 
 ### Replacing Terser
 
-You can reduce build time and override Terser without needing a library to update their dependencies through [yarn resolutions](https://classic.yarnpkg.com/lang/en/docs/selective-version-resolutions/). Example `package.json` would include:
+If a dependency uses a compatible subset of the Terser API, you can use
+[Yarn resolutions](https://yarnpkg.com/configuration/manifest#resolutions)
+to substitute `@swc/core`. In the root `package.json`, include a version
+range after the package name so Yarn 4 can resolve the alias.
 
 ```json title="package.json"
 {
-  "resolutions": { "terser": "npm:@swc/core" }
+  "resolutions": { "terser": "npm:@swc/core@^1.0.0" }
 }
 ```
 
-This will use the SWC minifier instead of Terser for all nested dependencies. Ensure you remove your lockfile and re-install your dependencies.
-
-```sh
-$ rm -rf node_modules yarn.lock
-$ yarn
-```
+Run `yarn install` to update the lockfile. This override affects every dependency
+that requests `terser`. Test your production build to check that the options
+your dependencies pass to the minifier work with SWC.
