@@ -214,5 +214,11 @@
     "image": "/img/customers/nodecode.svg",
     "infoLink": "https://nodecode.ai/cyber",
     "width": 128
+  },
+  {
+    "caption": "ReviveDB",
+    "image": "/img/customers/revivedb.svg",
+    "infoLink": "https://revivedb.dev/",
+    "width": 128
   }
 ]

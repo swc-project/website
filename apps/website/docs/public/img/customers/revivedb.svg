@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5.5 -5 44 44" width="400" height="400">
+  <mask id="m" maskUnits="userSpaceOnUse" x="-1" y="0" width="34" height="32"><rect x="-1" width="34" height="32" fill="#fff"/><polygon points="-1,18.600 2.999,18.600 4.045,15.400 -1,15.400" fill="#000"/><rect x="-1" y="0" width="34" height="7.698" fill="#000"/><rect x="-1" y="26.302" width="34" height="8" fill="#000"/></mask>
+  <rect x="-5.5" y="-5" width="44" height="44" fill="#FAF8F4"/>
+  <path mask="url(#m)" d="M1.000 18.050 L9.262 18.050 L11.081 12.480 L16.377 28.702 L19.491 17.734 L19.965 18.050 L27.000 18.050 L27.000 15.950 L20.818 15.950 L18.292 14.266 L16.296 21.298 L11.144 5.520 L7.738 15.950 L1.000 15.950Z" fill="#1c1a17"/>
+  <circle cx="27" cy="17" r="3" fill="#bb583c"/>
+</svg>
