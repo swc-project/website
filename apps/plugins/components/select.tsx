@@ -37,6 +37,7 @@ type SelectProperties = Omit<
     readonly onCreate?: (value: string) => void;
     readonly loading?: boolean;
     readonly filter?: ComponentProps<typeof Command>["filter"];
+    readonly filterKey?: string;
     readonly footer?: ReactNode;
     readonly className?: string;
 };
@@ -75,17 +76,20 @@ export const Select: FC<SelectProperties> = ({
     loading,
     onCreate,
     filter,
+    filterKey,
     footer,
     className,
     ...properties
 }) => {
     const id = useId();
     const [open, setOpen] = useState(false);
+    const [search, setSearch] = useState("");
     const selected = data.find((item) => item.value === value);
     const [measurements, ref] = useMeasure<HTMLDivElement>();
 
     const handleSelect = useCallback(
         (newValue: string) => {
+            setSearch("");
             setOpen(false);
             onChange?.(newValue);
         },
@@ -101,9 +105,10 @@ export const Select: FC<SelectProperties> = ({
         <Popover
             {...properties}
             open={disabled ? false : open}
-            onOpenChange={(newOpen) =>
-                disabled ? setOpen(false) : setOpen(newOpen)
-            }
+            onOpenChange={(newOpen) => {
+                if (!newOpen) setSearch("");
+                setOpen(!disabled && newOpen);
+            }}
         >
             <PopoverTrigger asChild>
                 {trigger ?? (
@@ -147,8 +152,13 @@ export const Select: FC<SelectProperties> = ({
                     width: measurements?.width,
                 }}
             >
-                <Command filter={filter}>
-                    <CommandInput placeholder={`Search for a ${type}...`} />
+                {/* Rebuild cmdk's active item when a filter removes the highlighted row. */}
+                <Command key={filterKey} filter={filter}>
+                    <CommandInput
+                        value={filterKey ? search : undefined}
+                        onValueChange={filterKey ? setSearch : undefined}
+                        placeholder={`Search for a ${type}...`}
+                    />
                     <CommandList className="max-h-[200px]">
                         {onCreate ? (
                             <CommandEmpty>

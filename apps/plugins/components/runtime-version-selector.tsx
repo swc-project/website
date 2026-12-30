@@ -17,6 +17,7 @@ export const RuntimeVersionSelector: FC = () => {
     });
 
     const handleRuntimeChange = (runtimeId: string) => {
+        if (BigInt(runtimeId) === selectedRuntime) return;
         setSelectedVersion(undefined);
         setSelectedRuntime(BigInt(runtimeId));
     };
@@ -44,17 +45,22 @@ export const RuntimeVersionSelector: FC = () => {
                 disabled={!selectedRuntime}
                 data={
                     versions.data
-                        ?.filter(({ version }) =>
-                            includePrerelease || !prerelease(version)
+                        ?.filter(
+                            ({ version }) =>
+                                includePrerelease || !prerelease(version)
                         )
                         .map(({ version }) => ({
                             value: version,
                             label: version,
                         })) ?? []
                 }
-                filter={(version, search) =>
-                    version.toLowerCase().includes(search.trim().toLowerCase()) ? 1 : 0
-                }
+                filterKey={includePrerelease ? "all" : "stable"}
+                filter={(version, search) => {
+                    const query = search.trim().toLowerCase();
+                    const candidate = version.toLowerCase();
+                    if (candidate === query) return 1;
+                    return candidate.includes(query) ? 0.5 : 0;
+                }}
                 footer={
                     <label className="flex items-center gap-2 border-t p-2 text-sm">
                         <input
@@ -63,7 +69,11 @@ export const RuntimeVersionSelector: FC = () => {
                             onChange={(event) => {
                                 const checked = event.target.checked;
                                 setIncludePrerelease(checked);
-                                if (!checked && selectedVersion && prerelease(selectedVersion)) {
+                                if (
+                                    !checked &&
+                                    selectedVersion &&
+                                    prerelease(selectedVersion)
+                                ) {
                                     setSelectedVersion(undefined);
                                 }
                             }}
