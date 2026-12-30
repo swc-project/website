@@ -208,5 +208,11 @@
     "image": "/img/customers/backupdrill.svg",
     "infoLink": "https://backupdrill.com/",
     "width": 128
+  },
+  {
+    "caption": "Nodecode",
+    "image": "/img/customers/nodecode.svg",
+    "infoLink": "https://nodecode.ai/cyber",
+    "width": 128
   }
 ]
