@@ -321,17 +321,22 @@ Returns `{ code: string, map: string }`.
 
 ### Replacing Terser
 
-You can reduce build time and override Terser without needing a library to update their dependencies through [yarn resolutions](https://classic.yarnpkg.com/lang/en/docs/selective-version-resolutions/). Example `package.json` would include:
+If a dependency uses a compatible subset of the Terser API, you can use
+[Yarn resolutions](https://v4.yarnpkg.com/configuration/manifest#resolutions)
+to substitute `@swc/core`. In the root `package.json`, include a version
+range after the package name so Yarn 4 can resolve the alias.
 
 ```json title="package.json"
 {
-  "resolutions": { "terser": "npm:@swc/core" }
+  "resolutions": { "terser": "npm:@swc/core@^1.0.0" }
 }
 ```
 
-This will use the SWC minifier instead of Terser for all nested dependencies. Ensure you remove your lockfile and re-install your dependencies.
+Run `yarn install` to update the lockfile. This override affects every dependency
+that requests `terser`. Check both the options your build passes and the output it produces:
 
-```sh
-$ rm -rf node_modules yarn.lock
-$ yarn
-```
+- If your webpack 5 production build uses `terser-webpack-plugin` 5.x with source maps,
+  keep Terser. The plugin passes `sourceMap.asObject`, which `@swc/core` does not accept.
+- With default options, Terser preserves comments such as `/*! ... */`, `@license`,
+  and `@preserve`; SWC removes them. If you rely on those notices, check the
+  emitted files before using the alias.
