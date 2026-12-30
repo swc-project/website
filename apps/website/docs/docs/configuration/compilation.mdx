@@ -625,15 +625,29 @@ Enabling this option will make swc preserve original class names.
 
 > Requires `v1.2.62+`
 
-Syntax is identical as it of `tsconfig.json`: [learn more](https://www.typescriptlang.org/docs/handbook/module-resolution.html#path-mapping).
+Map non-relative import specifiers to paths relative to [`jsc.baseUrl`](#jscbaseurl), which SWC requires when using `jsc.paths`. Relative imports starting with `./` or `../` resolve from the importing file instead. Use an exact specifier or a prefix followed by `*`, as in `@lib/*`. SWC ignores any suffix after `*` in a mapping key: `@lib/*/x` matches the same specifiers as `@lib/*`, not just those ending in `/x`.
 
-Requires `jsc.baseUrl`. See below.
+For example, with this `.swcrc` in the project root, an import of `@lib/math` in `src/main.ts` resolves to `src/lib/math.ts`:
+
+```json title=".swcrc"
+{
+  "jsc": {
+    "parser": { "syntax": "typescript" },
+    "baseUrl": ".",
+    "paths": {
+      "@lib/*": ["src/lib/*"]
+    }
+  }
+}
+```
 
 ## jsc.baseUrl
 
-The path must be specified as an absolute path.
+The base directory for resolving non-relative imports and the targets in `jsc.paths`. For example, with `baseUrl` set to `./src` in the project’s `.swcrc`, a file can import `lib/math` from `src/lib/math.ts` without a `paths` mapping.
 
-[Learn more](https://www.typescriptlang.org/docs/handbook/module-resolution.html#base-url).
+When the input has a filename, SWC resolves a relative `baseUrl` in `.swcrc` against the directory containing that configuration file. Use an absolute path when setting `jsc.baseUrl` directly in JavaScript API options or with the CLI's `-C` (`--config`) override.
+
+When transforming source text, pass its `filename` so rewritten imports are relative to the importing file. Without a `filename`, use an absolute `baseUrl`, even with an explicit config file. Rewritten paths are then relative to `baseUrl`. With the example above changed to use the absolute project root as `baseUrl`, the output is `./src/lib/math` without `filename` and `./lib/math` with `filename` set to `src/main.ts`.
 
 ## jsc.minify
 
